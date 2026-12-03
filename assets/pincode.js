@@ -18,6 +18,12 @@
       var r = j[pin];
       if (!r) { say('<h2>PIN code not found</h2><p class="big">' + pin + '</p><p>No post office has this PIN code in India Post\'s list. Check the digits; one wrong digit is the usual reason.</p>'); return; }
       var offs = r[3], where = r[0] !== r[1] ? r[0] + ', ' + r[1] : r[1];
+      if (!r[1]) {   /* a new PIN: India Post's list gives no state or district yet */
+        say('<h2>New PIN code</h2><p class="big">' + pin + '</p><dl class="facts"><dt>Postal circle</dt><dd>' + esc(r[4] || '') + '</dd><dt>State and district</dt><dd>Not given yet in the India Post list</dd>' +
+          '<dt>Post offices</dt><dd>' + offs.slice(0, 8).map(function (o) { return esc(o[0]) + ' <small>(' + (TYPE[o[1]] || 'Post Office') + (o[2] ? '' : ', no delivery') + ')</small>'; }).join('<br>') + '</dd></dl>' +
+          '<div class="acts"><button class="btn" type="button" data-copy="' + pin + '" data-done="' + pin + ' copied">Copy PIN code</button></div>');
+        return;
+      }
       say('<h2>' + esc(where) + '</h2><p class="big">' + pin + '</p><dl class="facts"><dt>District</dt><dd><a href="' + r[2] + '">' + esc(r[0]) + '</a></dd><dt>State</dt><dd>' + esc(r[1]) + '</dd>' +
         '<dt>Post offices</dt><dd>' + offs.slice(0, 8).map(function (o) { return esc(o[0]) + ' <small>(' + (TYPE[o[1]] || 'Post Office') + (o[2] ? '' : ', no delivery') + ')</small>'; }).join('<br>') + (offs.length > 8 ? '<br>and ' + (offs.length - 8) + ' more' : '') + '</dd></dl>' +
         '<div class="acts"><button class="btn" type="button" data-copy="' + pin + '" data-done="' + pin + ' copied">Copy PIN code</button>' +
